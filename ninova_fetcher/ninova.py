@@ -326,7 +326,7 @@ class Ninova:
             'bitis': _data[1].text.strip(),
             'aciklama': _data[2].text.strip(),
             'iaciklama': _data2[0].text.strip(),
-            'uzantilar': _data2[1].text.strip(),
+            'uzantilar': _data2[-1].text.strip(),
         }), encoding='utf-8')
         self.create_link_file(download_path, 'Ödevi Yükle.odev', BASE_URL + _url + '/OdevGonder')
 
