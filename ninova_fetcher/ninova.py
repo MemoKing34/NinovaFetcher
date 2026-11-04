@@ -114,6 +114,7 @@ class Ninova:
         pass
 
     def save_ninova_image(self):
+        # Why? Folder icon maybe idk man i like it.
         ninova_image_path = self.downloads_path / 'ninova.png'
         if ninova_image_path.exists():
             return
