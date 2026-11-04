@@ -71,6 +71,22 @@ LINK_TEMPLATES = {
     'webloc': DOT_WEBLOC_LINK_TEMPLATE,
 }
 
+ODEV_TXT_TEMPLATE = '''\
+{baslik}
+
+Başlangıç Tarihi: {baslangic}
+Bitiş Tarihi: {bitis}
+Açıklama:
+{aciklama}
+
+---
+
+İstenen Dosyalar:
+{iaciklama}
+
+Uzantılar: {uzantilar}
+'''
+
 try:
     import lxml
     PARSER = "lxml"
@@ -300,7 +316,18 @@ class Ninova:
         download_path.mkdir(exist_ok=True)
         title: "element.Tag" = soup.find(attrs={'id': "ctl00_pnlHeader"})
         form2: "element.Tag" = soup.find(attrs={'class': "form2"})
-        (download_path / (sanitize_filename(title.text.strip()) + ".odev.txt")).write_text(form2.text.strip(), encoding='utf-8')
+        _data: list["element.Tag"] = form2.find_all('span', attrs={'class': 'data_field'}) # length is 3
+        _istenen_dosyalar = form2.find(attrs={'id': "ctl00_ContentPlaceHolder1_gvOdevDosyaTipleri"})
+        _data2: list["element.Tag"] = _istenen_dosyalar.find_all('td')
+        (download_path / (sanitize_filename(title.text.strip()) + ".odev.html")).write_text(str(form2), encoding='utf-8')
+        (download_path / (sanitize_filename(title.text.strip()) + ".odev.txt")).write_text(ODEV_TXT_TEMPLATE.format_map({
+            'baslik': title.text.strip(),
+            'baslangic': _data[0].text.strip(),
+            'bitis': _data[1].text.strip(),
+            'aciklama': _data[2].text.strip(),
+            'iaciklama': _data2[0].text.strip(),
+            'uzantilar': _data2[1].text.strip(),
+        }), encoding='utf-8')
         self.create_link_file(download_path, 'Ödevi Yükle.odev', BASE_URL + _url + '/OdevGonder')
 
         tables: list["element.Tag"] = form2.find_all("table")
