@@ -2,10 +2,10 @@
 
 `NinovaFetcher` İTÜ Ninova platformundan dosya indirme işlemini kolaylaştırmak için hazırlanmış bir programdır.
 
-> [!INFO]
+> [!NOTE]
 > Bu projede yapay zeka yalnızca windows spesifik kodlarda kullanılmıştır. Şu an bu dosyalar sadece `run.bat` ve `Install.ps1`'dir.
 
-> [!WARN]
+> [!WARNING]
 > Bu projenin lisansı artık MITNC-1.0'dır. Lisans hakkında detaylı bilgiye [bu repo](https://github.com/the-shop/mitnc)dan ulaşabilirsiniz.
 
 ## Kullanım
