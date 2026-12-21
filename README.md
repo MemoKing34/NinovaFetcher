@@ -1,4 +1,4 @@
-# Ninona Fetcher
+# Ninova Fetcher
 
 `NinovaFetcher` İTÜ Ninova platformundan dosya indirme işlemini kolaylaştırmak için hazırlanmış bir programdır.
 
