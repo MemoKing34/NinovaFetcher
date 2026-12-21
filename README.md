@@ -5,6 +5,9 @@
 > [!INFO]
 > Bu projede yapay zeka yalnızca windows spesifik kodlarda kullanılmıştır. Şu an bu dosyalar sadece `run.bat` ve `Install.ps1`'dir.
 
+> [!WARN]
+> Bu projenin lisansı artık MITNC-1.0'dır. Lisans hakkında detaylı bilgiye [bu repo](https://github.com/the-shop/mitnc)dan ulaşabilirsiniz.
+
 ## Kullanım
 
 ### Windows kolay kurulum
