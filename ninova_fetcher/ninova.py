@@ -259,7 +259,7 @@ class Ninova:
 
     def __download(self, ninova_path_list: list[NinovaPath], download_path: Path, course: Course, file_class: FileClass):
         for ninova_path in ninova_path_list:
-            log.debug(f"Downloading {ninova_path.name!r}/")
+            log.debug(f"Downloading {ninova_path.name!r}")
             if ninova_path.icon.endswith("folder.png"):
                 ninova_path.path = download_path / ninova_path.name
                 self._download(ninova_path.url, ninova_path.path, course, file_class, ninova_path)
@@ -281,7 +281,7 @@ class Ninova:
                     log.debug(f"{ninova_path.name!r} found in database but file does not exist. Continuing download...")
                 except FileNotFoundError:
                     pass
-                r = self.session.get(BASE_URL + ninova_path.url)
+                r = self.session.get(BASE_URL + ninova_path.url, stream=True)
                 if 'hata.html' in r.url:
                     # set (stupid error tracker)
                     log.warning(f"A server side error happened while downloading a file. ({ninova_path.name!r})")
@@ -292,7 +292,10 @@ class Ninova:
                 if not filename:
                     filename = ninova_path.name
                 ninova_path.path = download_path / filename
-                ninova_path.path.write_bytes(r.content)
+                with ninova_path.path.open('wb') as f:
+                    for chunk in r.iter_content():
+                        if chunk:
+                            f.write(chunk)
             self.downloads_data.add_ninova_path(ninova_path)
             log.debug(f"Downloaded: {ninova_path.path!r}")
 
